@@ -1,11 +1,11 @@
-import LaravelNews from "./feeds/LaravelNews";
+import LaravelNewsFeeds from "./LaravelNewsFeeds";
 import SectionHeading from "./SectionHeading";
 
 export default function Feeds() {
   return (
     <section id="feeds" className="py-24 container-x sm:py-32">
       <SectionHeading eyebrow="Tech News & Feeds" title="Laravel Community Updates" text="News, tutorials and Laravel ecosystem updates." />
-      <LaravelNews
+      <LaravelNewsFeeds
         limit={8}
         showDescription={true}
         showDate={true}
