@@ -5,6 +5,7 @@ import Products from "./components/Products";
 import Experience from "./components/Experience";
 import About from "./components/About";
 import Footer from "./components/Footer";
+import Feeds from "./components/Feeds";
 // import Seo, { homeLd } from "./components/Seo";
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
         <Work />
         <Products />
         <Experience />
+        <Feeds />
         <About />
       </main>
       <Footer />

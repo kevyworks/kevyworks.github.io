@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { site } from "../data/site";
 
 const links = [
   ["Work", "#work"],
   ["Products", "#products"],
   ["Experience", "#experience"],
+  ["Feeds", "#feeds"],
   ["About", "#about"],
 ];
 
@@ -17,10 +19,10 @@ export default function Navbar() {
         <nav className="flex items-center justify-between px-4 py-3 shadow-2xl glass rounded-2xl shadow-black/20">
           <a href="#top" className="flex items-center gap-3" onClick={() => setOpen(false)}>
 	          <img alt="kevyworks logo" src="assets/logo.png" className="grid object-contain w-8 h-8 p-1 bg-white rounded-full place-items-center" />
-            <span className="hidden text-sm font-semibold sg sm:block">Kevinralph Tenorio</span>
+            <span className="hidden text-sm font-semibold sg sm:block">{site.Author}</span>
           </a>
 
-          <div className="items-center hidden gap-7 md:flex">
+          <div className="items-center hidden gap-7 md:flex md:overflow-scroll md:scrollbar-none">
             {links.map(([label, href]) => (
               <a key={href} href={href} className="text-sm transition text-zinc-400 hover:text-white">{label}</a>
             ))}

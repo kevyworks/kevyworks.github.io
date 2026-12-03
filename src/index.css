@@ -37,6 +37,14 @@ body {
   font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
 }
 
+#feeds article {
+  @apply bg-white/5;
+}
+
+#feeds article a + div {
+  @apply bg-transparent;
+}
+
 @layer components {
   .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[.22em] text-indigo-300; }
