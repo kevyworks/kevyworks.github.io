@@ -22,7 +22,7 @@ export default function Navbar() {
             <span className="hidden text-sm font-semibold sg sm:block">{site.Author}</span>
           </a>
 
-          <div className="items-center hidden gap-7 md:flex md:overflow-scroll md:scrollbar-none">
+          <div className="items-center hidden gap-7 md:flex md:scrollbar-none">
             {links.map(([label, href]) => (
               <a key={href} href={href} className="text-sm transition text-zinc-400 hover:text-white">{label}</a>
             ))}
