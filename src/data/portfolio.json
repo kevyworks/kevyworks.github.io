@@ -242,9 +242,9 @@
       "tech": ["Node.js", "PHP", "Knockout.js", "NW.js"]
     },
     {
-      "title": "QR ID Back Office",
+      "title": "QR-Based Employee ID System",
       "category": "Business System",
-      "description": "Custom OpenCart themes and a bespoke back-office system supporting ID validation and QR-code generation.",
+      "description": "A web app for generating and managing secure QR-coded digital IDs for employees and authorized personnel.",
       "tech": ["PHP", "MySQL", "OpenCart", "QR"]
     },
     {
