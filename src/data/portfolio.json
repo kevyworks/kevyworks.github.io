@@ -156,6 +156,16 @@
       ]
     },
     {
+      "period": "Mar 2023 — Jul 2023",
+      "role": "Product Development Engineer",
+      "company": "Channel Technologies, Inc.",
+      "location": "Remote · Makati, NCR, Philippines",
+      "bullets": [
+        "Spearheaded development of custom OpenCart themes and a bespoke back-office system supporting ID validation and QR code generation.",
+        "Developed database-driven functionality connecting client-facing interfaces with backend business processes using PHP and MySQL."
+      ]
+    },
+    {
       "period": "Aug 2022 — Feb 2023",
       "role": "Full Stack Developer",
       "company": "Corporate Keys Group",
@@ -164,17 +174,6 @@
         "Integrated the Xero API into application workflows for automated report generation.",
         "Engineered a WSL2 development environment mirroring production and authored the onboarding guide.",
         "Troubleshot production issues in an on-call environment."
-      ]
-    },
-    {
-      "period": "Mar 2016 — Jul 2022",
-      "role": "Full Stack Software Engineer",
-      "company": "RED1 IT",
-      "location": "Remote · Florida, USA",
-      "bullets": [
-        "Enhanced the My Core Motivations platform using PHP, Laravel, REST APIs and AWS.",
-        "Implemented API integrations and CI pipelines supporting production feature delivery.",
-        "Worked across frontend, backend and infrastructure to resolve production issues end-to-end."
       ]
     },
     {
@@ -189,13 +188,14 @@
       ]
     },
     {
-      "period": "Mar 2023 — Jul 2023",
-      "role": "Product Development Engineer",
-      "company": "Channel Technologies, Inc.",
-      "location": "Remote · Makati, NCR, Philippines",
+      "period": "Mar 2016 — Jul 2022",
+      "role": "Full Stack Software Engineer",
+      "company": "RED1 IT",
+      "location": "Remote · Florida, USA",
       "bullets": [
-        "Spearheaded development of custom OpenCart themes and a bespoke back-office system supporting ID validation and QR code generation.",
-        "Developed database-driven functionality connecting client-facing interfaces with backend business processes using PHP and MySQL."
+        "Enhanced the My Core Motivations platform using PHP, Laravel, REST APIs and AWS.",
+        "Implemented API integrations and CI pipelines supporting production feature delivery.",
+        "Worked across frontend, backend and infrastructure to resolve production issues end-to-end."
       ]
     },
     {
