@@ -243,7 +243,7 @@
     },
     {
       "title": "QR-Based Employee ID System",
-      "category": "Business System",
+      "category": "Side Project / TBD",
       "description": "A web app for generating and managing secure QR-coded digital IDs for employees and authorized personnel.",
       "tech": ["PHP", "MySQL", "OpenCart", "QR"]
     },
