@@ -224,7 +224,7 @@ export default function YouTubeChannelFeed({
   // Loading state
   if (loading) {
     return (
-      <div className="py-10 text-center text-gray-400">
+      <div className="py-10 text-center text-white">
         Loading YouTube videos...
       </div>
     );
@@ -269,7 +269,7 @@ export default function YouTubeChannelFeed({
 
       {/* Video Grid */}
       {videos.length === 0 ? (
-        <p className="py-8 text-center text-gray-400">
+        <p className="text-center text-white feeds-container">
           No videos available.
         </p>
       ) : (
