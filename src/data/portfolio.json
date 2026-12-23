@@ -244,7 +244,7 @@
     {
       "title": "QR-Based Employee ID System",
       "category": "Side Project / TBD",
-      "description": "A web app for generating and managing secure QR-coded digital IDs for employees and authorized personnel.",
+      "description": "A web app for generating and managing secure QR-coded digital IDs for employees and authorized personnel. Idea/Proposal Documentation, System Databases, Steps, etc Documentation is done, only Partial Code is implemented",
       "tech": ["PHP", "MySQL", "OpenCart", "QR"]
     },
     {

@@ -1,67 +1,132 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090b" />
 
-    <title>Full-Stack Developer Portfolio | React & PHP | Kevyworks</title>
-    <meta name="description" content="React, PHP, Laravel developer: building performant responsive web apps with API integrations. Functionality-focused solutions." />
-    <link rel="canonical" href="https://kevyworks.com/" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Kevyworks" />
-    <meta property="og:title" content="Full-Stack Developer Portfolio | React & PHP | Kevyworks" />
-    <meta property="og:description" content="React, PHP, Laravel developer: building performant responsive web apps with API integrations. Functionality-focused solutions." />
-    <meta property="og:url" content="https://kevyworks.com/%" />
-    <meta property="og:image" content="https://kevyworks.com/og/default.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0WZD63E8EV"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+  <title>Full-Stack Developer Portfolio | React & PHP | Kevyworks</title>
+  <meta name="description"
+    content="React, PHP, Laravel developer: building performant responsive web apps with API integrations. Functionality-focused solutions." />
+  <link rel="canonical" href="https://kevyworks.com/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
 
-      gtag('config', 'G-0WZD63E8EV');
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Person",
-          "@id": "https://kevyworks.com/#about",
-          "name": "Kevinralph Tenorio",
-          "keywords": ["Web Developer", "Full-Stack Software Developer", "Kevyworks Portfolio"],
-          "jobTitle": "Full-Stack Web Developer",
-          "url": "https://kevyworks.com/",
-          "image": "https://kevyworks.com/og/default.png",
-          "sameAs": [
-            "https://github.com/kevyworks",
-            "https://www.linkedin.com/in/kevyworks"
-          ]
-        },
-        {
-          "@type": "ProfessionalService",
-          "@id": "https://kevyworks.com/#products",
-          "name": "Kevyworks",
-          "url": "https://kevyworks.com/#products",
-          "founder": { "@id": "https://kevyworks.com/#about" },
-          "description": "Bring your Figma designs to life with responsive website development.",
-          "areaServed": ["PH", "Worldwide"],
-          "serviceType": ["Figma to website conversion", "Web template development"],
-          "keywords": ["Web Templates", "Figma Conversion", "Buy Templates", "Customizable Templates"],
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kevyworks" />
+  <meta property="og:title" content="Full-Stack Developer Portfolio | React & PHP | Kevyworks" />
+  <meta property="og:description"
+    content="React, PHP, Laravel developer: building performant responsive web apps with API integrations. Functionality-focused solutions." />
+  <meta property="og:url" content="https://kevyworks.com/%" />
+  <meta property="og:image" content="https://kevyworks.com/og/default.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-0WZD63E8EV" defer></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-0WZD63E8EV');
+  </script>
+  
+  <!-- JSON+LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://kevyworks.com/",
+        "url": "https://kevyworks.com/",
+        "name": "Kevyworks",
+        "author": {
+          "@id": "https://kevyworks.com/#person"
         }
-      ]
-    }
-    </script>
-  </head>
-  <body class="bg-zinc-950">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+      },
+      {
+        "@type": "Person",
+        "@id": "https://kevyworks.com/#person",
+        "name": "Kevinralph Tenorio",
+        "jobTitle": "Full-Stack Developer",
+        "description": "10+ years of building production web applications — from Figma concepts and responsive interfaces to APIs, cloud infrastructure, deployment and ongoing maintenance.",
+        "url": "https://kevyworks.com/",
+        "image": "https://kevyworks.com/og/default.png",
+        "sameAs": [
+          "https://github.com/kevyworks",
+          "https://www.linkedin.com/in/kevyworks"
+        ]
+      },
+      {
+        "@type": "WebPageElement",
+        "@id": "https://kevyworks.com/#work",
+        "name": "Selected work",
+        "url": "https://kevyworks.com/#work",
+        "description": "A selection of projects that reflect how I approach interfaces, business logic, integrations and real-world delivery.",
+        "keywords": [
+          "Products",
+          "Platforms",
+          "Systems"
+        ],
+        "isPartOf": {
+          "@id": "https://kevyworks.com/"
+        }
+      },
+      {
+        "@type": "WebPageElement",
+        "@id": "https://kevyworks.com/#products",
+        "name": "Products",
+        "url": "https://kevyworks.com/#products",
+        "description": "A dedicated product shelf for templates, UI experiments and reusable digital products — separate from client work.",
+        "keywords": [
+          "Products",
+          "Web Templates",
+          "T-Shirt Designs",
+          "Customized Templates"
+        ],
+        "isPartOf": {
+          "@id": "https://kevyworks.com/"
+        }
+      },
+      {
+        "@type": "WebPageElement",
+        "@id": "https://kevyworks.com/#experience",
+        "name": "Experience",
+        "url": "https://kevyworks.com/#experience",
+        "description": "From early desktop and municipal systems to modern React frontends, Laravel APIs and cloud-hosted products.",
+        "keywords": [
+          "Experience",
+          "Previous Jobs"
+        ],
+        "isPartOf": {
+          "@id": "https://kevyworks.com/"
+        }
+      },
+      {
+        "@type": "WebPageElement",
+        "@id": "https://kevyworks.com/#feeds",
+        "name": "Latest updates",
+        "url": "https://kevyworks.com/#feeds",
+        "description": "Latest YouTube videos, Laravel news, and more.",
+        "keywords": [
+          "Laravel",
+          "YouTube Gaming Channel"
+        ],
+        "isPartOf": {
+          "@id": "https://kevyworks.com/"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="bg-zinc-950">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

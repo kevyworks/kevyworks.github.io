@@ -1,6 +1,5 @@
-
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 // Configuration
 const FEED_URL = "https://feed.laravel-news.com/";
@@ -24,7 +23,7 @@ interface LaravelNewsFeedsProps {
 }
 
 export default function LaravelNewsFeeds({
-  limit = 5,
+  limit = 6,
   showDescription = true,
   showDate = true,
   className = "",
@@ -33,109 +32,104 @@ export default function LaravelNewsFeeds({
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
 
+  // Use useCallback so the function can be called from both useEffect and the UI
+  const fetchFeed = useCallback(async (signal?: AbortSignal) => {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await fetch(
+        `${PROXY_URL}${FEED_URL}`,
+        { signal }
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          `Unable to fetch Laravel News. ${FEED_URL}`
+        );
+      }
+
+      const xmlText = await response.text();
+
+      const xml = new DOMParser().parseFromString(
+        xmlText,
+        "application/xml"
+      );
+
+      if (xml.querySelector("parsererror")) {
+        throw new Error("Invalid RSS feed.");
+      }
+
+      const items = Array.from(
+        xml.querySelectorAll("channel > item")
+      );
+
+      const parsedArticles: LaravelNewsArticle[] = items.map(
+        (item): LaravelNewsArticle => {
+          const description =
+            item.querySelector("description")?.textContent || "";
+
+          const content =
+            item.getElementsByTagNameNS("*", "encoded")[0]
+              ?.textContent || description;
+
+          const htmlDocument = new DOMParser().parseFromString(
+            content,
+            "text/html"
+          );
+
+          const image =
+            item.querySelector("enclosure[url]")
+              ?.getAttribute("url") ||
+            htmlDocument.querySelector("img")
+              ?.getAttribute("src") ||
+            null;
+
+          return {
+            title:
+              item.querySelector("title")?.textContent?.trim() || "",
+
+            link:
+              item.querySelector("link")?.textContent?.trim() || "#",
+
+            description:
+              htmlDocument.body.textContent
+                ?.replace(/\s+/g, " ")
+                .trim() || "",
+
+            image,
+
+            date:
+              item.querySelector("pubDate")?.textContent || "",
+
+            author:
+              item.getElementsByTagNameNS("*", "creator")[0]
+                ?.textContent || "Laravel News",
+          };
+        }
+      );
+
+      setArticles(parsedArticles);
+    } catch (err: unknown) {
+      if (err instanceof Error && err.name === "AbortError") {
+        return;
+      }
+
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
-
-    async function fetchFeed(): Promise<void> {
-      try {
-        setLoading(true);
-        setError("");
-
-        const response = await fetch(
-          `${PROXY_URL}${FEED_URL}`,
-          { signal: controller.signal }
-        );
-
-        if (!response.ok) {
-          throw new Error(
-            `Unable to fetch Laravel News. ${FEED_URL}`
-          );
-        }
-
-        const xmlText = await response.text();
-
-        const xml = new DOMParser().parseFromString(
-          xmlText,
-          "application/xml"
-        );
-
-        if (xml.querySelector("parsererror")) {
-          throw new Error("Invalid RSS feed.");
-        }
-
-        const items = Array.from(
-          xml.querySelectorAll("channel > item")
-        );
-
-        const parsedArticles: LaravelNewsArticle[] = items.map(
-          (item): LaravelNewsArticle => {
-            const description =
-              item.querySelector("description")?.textContent || "";
-
-            const content =
-              item.getElementsByTagNameNS("*", "encoded")[0]
-                ?.textContent || description;
-
-            const htmlDocument = new DOMParser().parseFromString(
-              content,
-              "text/html"
-            );
-
-            const image =
-              item.querySelector("enclosure[url]")
-                ?.getAttribute("url") ||
-              htmlDocument.querySelector("img")
-                ?.getAttribute("src") ||
-              null;
-
-            return {
-              title:
-                item.querySelector("title")?.textContent?.trim() || "",
-
-              link:
-                item.querySelector("link")?.textContent?.trim() || "#",
-
-              description:
-                htmlDocument.body.textContent
-                  ?.replace(/\s+/g, " ")
-                  .trim() || "",
-
-              image,
-
-              date:
-                item.querySelector("pubDate")?.textContent || "",
-
-              author:
-                item.getElementsByTagNameNS("*", "creator")[0]
-                  ?.textContent || "Laravel News",
-            };
-          }
-        );
-
-        setArticles(parsedArticles);
-
-      } catch (err: unknown) {
-        if (err instanceof Error && err.name === "AbortError") {
-          return;
-        }
-
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Something went wrong."
-        );
-
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
-      }
-    }
-
-    fetchFeed();
-
+    fetchFeed(controller.signal);
     return () => controller.abort();
-  }, []);
+  }, [fetchFeed]);
 
   // Loading state
   if (loading) {
@@ -157,7 +151,15 @@ export default function LaravelNewsFeeds({
           marginTop: "1.5rem",
         }}
       >
-        {error}
+        <div className="flex flex-col gap-3">
+          <span>{error}</span>
+          <button 
+            onClick={() => fetchFeed()} 
+            className="px-3 py-1 text-sm font-bold text-white bg-white/20 hover:bg-white/30 rounded transition w-fit"
+          >
+            Try Again
+          </button>
+        </div>
       </div>
     );
   }
@@ -209,12 +211,12 @@ export default function LaravelNewsFeeds({
               </p>
             )}
 
-            <div>
+            <div className="mt-10">
               <a
                 href={article.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 mt-10 text-xs text-left text-red-600 w-fit"
+                className="flex items-center gap-1 text-xs text-left text-red-600 w-fit"
               >
                 Read article <ArrowUpRight size={15} />
               </a>

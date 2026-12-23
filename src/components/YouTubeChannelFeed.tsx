@@ -1,4 +1,3 @@
-
 import { ArrowUpRight, X, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -53,10 +52,11 @@ export default function YouTubeChannelFeed({
   const [channelName, setChannelName] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
   const [selectedVideo, setSelectedVideo] =
     useState<YouTubeVideo | null>(null);
 
-  // Fetch YouTube RSS Feed
+  // Fetch YouTube RSS feed. Changing retryCount reruns this effect.
   useEffect(() => {
     const controller = new AbortController();
 
@@ -65,17 +65,15 @@ export default function YouTubeChannelFeed({
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          `${PROXY_URL}${FEED_URL}`,
-          { signal: controller.signal }
-        );
+        const response = await fetch(`${PROXY_URL}${FEED_URL}`, {
+          signal: controller.signal,
+        });
 
         if (!response.ok) {
           throw new Error("Unable to fetch YouTube videos.");
         }
 
         const xmlText = await response.text();
-
         const xml = new DOMParser().parseFromString(
           xmlText,
           "application/xml"
@@ -92,9 +90,7 @@ export default function YouTubeChannelFeed({
         )[0];
 
         setChannelName(
-          author
-            ? getText(author, ATOM_NS, "name")
-            : "YouTube Channel"
+          author ? getText(author, ATOM_NS, "name") : "YouTube Channel"
         );
 
         // Extract video entries
@@ -102,60 +98,46 @@ export default function YouTubeChannelFeed({
           xml.getElementsByTagNameNS(ATOM_NS, "entry")
         );
 
-        const parsedVideos: YouTubeVideo[] = entries.map(
-          (entry): YouTubeVideo => {
-            const videoId = getText(
-              entry,
-              YOUTUBE_NS,
-              "videoId"
-            );
+        const parsedVideos: YouTubeVideo[] = entries.map((entry) => {
+          const videoId = getText(entry, YOUTUBE_NS, "videoId");
 
-            const thumbnailElement =
-              entry.getElementsByTagNameNS(
-                MEDIA_NS,
-                "thumbnail"
-              )[0];
+          const thumbnailElement = entry.getElementsByTagNameNS(
+            MEDIA_NS,
+            "thumbnail"
+          )[0];
 
-            const links = Array.from(
-              entry.getElementsByTagNameNS(ATOM_NS, "link")
-            );
+          const links = Array.from(
+            entry.getElementsByTagNameNS(ATOM_NS, "link")
+          );
 
-            const videoLink =
-              links.find(
-                (link) =>
-                  link.getAttribute("rel") === "alternate"
-              )?.getAttribute("href") ||
+          const videoLink =
+            links.find(
+              (link) => link.getAttribute("rel") === "alternate"
+            )?.getAttribute("href") ||
+            (videoId
+              ? `https://www.youtube.com/watch?v=${videoId}`
+              : "https://www.youtube.com");
+
+          return {
+            id: videoId,
+            title: getText(entry, ATOM_NS, "title"),
+            link: videoLink,
+            description: getText(entry, MEDIA_NS, "description"),
+            thumbnail:
+              thumbnailElement?.getAttribute("url") ||
               (videoId
-                ? `https://www.youtube.com/watch?v=${videoId}`
-                : "https://www.youtube.com");
-
-            return {
-              id: videoId,
-              title: getText(entry, ATOM_NS, "title"),
-              link: videoLink,
-              description: getText(
-                entry,
-                MEDIA_NS,
-                "description"
-              ),
-              thumbnail:
-                thumbnailElement?.getAttribute("url") ||
-                (videoId
-                  ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
-                  : ""),
-              published: getText(entry, ATOM_NS, "published"),
-              author:
-                getText(
-                  entry.getElementsByTagNameNS(
-                    ATOM_NS,
-                    "author"
-                  )[0] || entry,
-                  ATOM_NS,
-                  "name"
-                ) || "YouTube",
-            };
-          }
-        );
+                ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+                : ""),
+            published: getText(entry, ATOM_NS, "published"),
+            author:
+              getText(
+                entry.getElementsByTagNameNS(ATOM_NS, "author")[0] ||
+                  entry,
+                ATOM_NS,
+                "name"
+              ) || "YouTube",
+          };
+        });
 
         setVideos(parsedVideos);
       } catch (err: unknown) {
@@ -164,9 +146,7 @@ export default function YouTubeChannelFeed({
         }
 
         setError(
-          err instanceof Error
-            ? err.message
-            : "Something went wrong."
+          err instanceof Error ? err.message : "Something went wrong."
         );
       } finally {
         if (!controller.signal.aborted) {
@@ -178,7 +158,7 @@ export default function YouTubeChannelFeed({
     fetchVideos();
 
     return () => controller.abort();
-  }, []);
+  }, [retryCount]);
 
   // Handle popup keyboard and background scrolling
   useEffect(() => {
@@ -230,16 +210,22 @@ export default function YouTubeChannelFeed({
     );
   }
 
-  // Error state
+  // Error state with retry button
   if (error) {
     return (
       <div className="p-5 my-6 text-white bg-red-600 rounded-lg">
         <p>{error}</p>
+        <button
+          type="button"
+          onClick={() => setRetryCount((count) => count + 1)}
+          className="px-3 py-1 text-sm font-bold text-white bg-white/20 hover:bg-white/30 rounded transition w-fit"
+        >
+          Try again
+        </button>
       </div>
     );
   }
 
-  // Video list
   return (
     <section className={className}>
       {/* Section Header */}
@@ -251,8 +237,7 @@ export default function YouTubeChannelFeed({
 
           {channelName && (
             <p className="flex gap-1.5 mt-1 leading-7 text-gray-400">
-              Youtube Channel
-
+              YouTube Channel
               <a
                 target="_blank"
                 rel="noopener noreferrer"
@@ -295,10 +280,7 @@ export default function YouTubeChannelFeed({
 
                 <span className="absolute inset-0 flex items-center justify-center transition bg-black/20 group-hover:bg-black/40">
                   <span className="flex items-center justify-center w-12 h-12 text-white transition bg-red-600 rounded-full group-hover:scale-110">
-                    <Play
-                      size={24}
-                      fill="currentColor"
-                    />
+                    <Play size={24} fill="currentColor" />
                   </span>
                 </span>
               </button>
@@ -321,11 +303,11 @@ export default function YouTubeChannelFeed({
                   </button>
                 </h3>
 
-                {/* {showDescription && video.description && (
+                {showDescription && video.description && (
                   <p className="mt-3 text-sm leading-6 text-white/70 line-clamp-3">
                     {video.description}
                   </p>
-                )} */}
+                )}
 
                 <button
                   type="button"
@@ -351,7 +333,7 @@ export default function YouTubeChannelFeed({
             aria-modal="true"
             aria-label={selectedVideo.title}
             className="relative w-full max-w-4xl overflow-hidden shadow-2xl bg-gray-950 rounded-xl"
-            onClick={(e) => e.stopPropagation()}
+            onClick={(event) => event.stopPropagation()}
           >
             {/* Popup Header */}
             <div className="flex items-center justify-between gap-4 p-4">

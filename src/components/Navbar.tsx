@@ -17,7 +17,7 @@ export default function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div className="pt-4 container-x">
         <nav className="flex items-center justify-between px-4 py-3 shadow-2xl glass rounded-2xl shadow-black/20">
-          <a href="#top" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+          <a href="https://kevyworks.com" className="flex items-center gap-3" onClick={() => setOpen(false)}>
 	          <img alt="kevyworks logo" src="assets/logo.png" className="grid object-contain w-8 h-8 p-1 bg-white rounded-full place-items-center" />
             <span className="hidden text-sm font-semibold sg sm:block">{site.Author}</span>
           </a>

@@ -19,7 +19,7 @@ export default function Work() {
             </div>
             <p className="text-xs text-zinc-500">0{i + 1}</p>
             <h3 className="mt-2 text-2xl font-bold sg">{project.title}</h3>
-            <p className="max-w-xl mt-3 text-sm leading-6 text-zinc-400">{project.description}</p>
+            <p className="max-w-xl mt-3 text-sm leading-6 text-zinc-400" dangerouslySetInnerHTML={{ __html: project.description }} />
             <div className="flex flex-wrap gap-2 mt-6">
               {project.tech.map(t => <span key={t} className="rounded-lg bg-white/5 px-2.5 py-1 text-[11px] text-zinc-400">{t}</span>)}
             </div>
