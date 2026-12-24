@@ -32,21 +32,16 @@
 
     gtag('config', 'G-0WZD63E8EV');
   </script>
-  
+
   <!-- JSON+LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://kevyworks.com/#website",
+    "url": "https://kevyworks.com/",
+    "image": "https://kevyworks.com/og/default.png",
     "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://kevyworks.com/",
-        "url": "https://kevyworks.com/",
-        "name": "Kevyworks",
-        "author": {
-          "@id": "https://kevyworks.com/#person"
-        }
-      },
       {
         "@type": "Person",
         "@id": "https://kevyworks.com/#person",
@@ -54,14 +49,19 @@
         "jobTitle": "Full-Stack Developer",
         "description": "10+ years of building production web applications — from Figma concepts and responsive interfaces to APIs, cloud infrastructure, deployment and ongoing maintenance.",
         "url": "https://kevyworks.com/",
-        "image": "https://kevyworks.com/og/default.png",
+        "image": "https://media.licdn.com/dms/image/v2/D5603AQHuxwm2B3ciJQ/profile-displayphoto-scale_200_200/B56aFiF9DgHcAc-/0/1792647091374?e=1799884800&v=beta&t=JRK8krx-1aR2WaiJOWRQCtLCwQSiyqP3zT80gNrB9v4",
         "sameAs": [
           "https://github.com/kevyworks",
-          "https://www.linkedin.com/in/kevyworks"
+          "https://www.linkedin.com/in/kevyworks",
+          "https://linktr.ee/kevyworks",
+          "https://www.teepublic.com/user/kevyworks",
+          "https://www.youtube.com/@kevyworks-gaming",
+          "https://www.buymeacoffee.com/kevyworks",
+          "https://contra.com/kevyworks/work"
         ]
       },
       {
-        "@type": "WebPageElement",
+        "@type": "CreativeWork",
         "@id": "https://kevyworks.com/#work",
         "name": "Selected work",
         "url": "https://kevyworks.com/#work",
@@ -72,11 +72,11 @@
           "Systems"
         ],
         "isPartOf": {
-          "@id": "https://kevyworks.com/"
+          "@id": "https://kevyworks.com/#website"
         }
       },
       {
-        "@type": "WebPageElement",
+        "@type": "Product",
         "@id": "https://kevyworks.com/#products",
         "name": "Products",
         "url": "https://kevyworks.com/#products",
@@ -86,27 +86,17 @@
           "Web Templates",
           "T-Shirt Designs",
           "Customized Templates"
-        ],
-        "isPartOf": {
-          "@id": "https://kevyworks.com/"
-        }
+        ]
       },
       {
-        "@type": "WebPageElement",
+        "@type": "Role",
         "@id": "https://kevyworks.com/#experience",
         "name": "Experience",
         "url": "https://kevyworks.com/#experience",
-        "description": "From early desktop and municipal systems to modern React frontends, Laravel APIs and cloud-hosted products.",
-        "keywords": [
-          "Experience",
-          "Previous Jobs"
-        ],
-        "isPartOf": {
-          "@id": "https://kevyworks.com/"
-        }
+        "description": "From early desktop and municipal systems to modern React frontends, Laravel APIs and cloud-hosted products."
       },
       {
-        "@type": "WebPageElement",
+        "@type": "DataFeed",
         "@id": "https://kevyworks.com/#feeds",
         "name": "Latest updates",
         "url": "https://kevyworks.com/#feeds",
@@ -116,7 +106,7 @@
           "YouTube Gaming Channel"
         ],
         "isPartOf": {
-          "@id": "https://kevyworks.com/"
+          "@id": "https://kevyworks.com/#website"
         }
       }
     ]
@@ -124,7 +114,7 @@
   </script>
 </head>
 
-<body class="bg-zinc-950">
+<body class="bg-zinc-950" id="website">
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

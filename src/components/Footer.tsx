@@ -37,7 +37,7 @@ export default function Footer() {
             <a aria-label="GitHub" className="p-3 btn-ghost" href="https://github.com/kevyworks" target="_blank" rel="noreferrer"><Github size={17} /></a>
             <a aria-label="Store" className="p-3 btn-ghost" href="https://www.teepublic.com/user/kevyworks" target="_blank" rel="noreferrer"><ShoppingBag size={17} /></a>
             <a aria-label="Store" className="p-3 btn-ghost" href="https://linktr.ee/kevyworks" target="_blank" rel="noreferrer"><LinktreeIcon height={17} width={17} /></a>
-            <a className="btn-primary" href="https://kevyworks.com" target="_self" rel="noreferrer">Kevyworks <ArrowUpRight size={15} /></a>
+            <a className="btn-primary" href="#website" target="_self" rel="noreferrer">Kevyworks <ArrowUpRight size={15} /></a>
           </div>
         </div>
       </div>
