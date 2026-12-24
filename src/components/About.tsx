@@ -7,7 +7,11 @@ export default function About() {
     <section id="about" className="border-t border-white/5 bg-white/[.018] py-24 sm:py-32">
       <div className="container-x grid gap-14 lg:grid-cols-[.8fr_1.2fr]">
         <div>
-          <SectionHeading eyebrow="About" title="Engineering with a product mindset." text="I enjoy the space between design and engineering: turning a visual idea into a maintainable interface, connecting it to useful systems, then making the whole thing reliable in production." />
+          <SectionHeading 
+            eyebrow="About"
+            title="Engineering with a product mindset." 
+            text="I`m Kevinralph Tenorio, and I enjoy bridging design and engineering—turning visual ideas into maintainable interfaces, connecting them to practical systems, and ensuring everything works reliably in production." 
+          />
           <div className="mt-8 space-y-3 text-sm text-zinc-400">
             <p className="flex gap-3"><MapPin size={17} className="text-indigo-300" /> Philippines · Remote / Contract</p>
             <p className="flex gap-3"><Mail size={17} className="text-indigo-300" /> kevyworks@gmail.com</p>
