@@ -92,21 +92,32 @@
         }
       },
       {
-        "@type": "Role",
+        "@type": "CreativeWork",
         "@id": "https://kevyworks.com/#experience",
         "name": "Experience",
         "url": "https://kevyworks.com/#experience",
         "description": "From early desktop and municipal systems to modern React frontends, Laravel APIs and cloud-hosted products."
       },
       {
-        "@type": "DataFeed",
-        "@id": "https://kevyworks.com/#feeds",
-        "name": "Latest updates",
+        "@type": "NewsArticle",
+        "name": "Feeds",
+        "headline": "Latest YouTube videos, Laravel news, and more.",
         "url": "https://kevyworks.com/#feeds",
-        "description": "Latest YouTube videos, Laravel news, and more.",
         "keywords": [
           "Laravel",
           "YouTube Gaming Channel"
+        ],
+        "author": [
+          {
+            "@type": "Organization",
+            "name": "Laravel News",
+            "url": "https://laravel-news.com/category/news"
+          },
+          {
+            "@type": "Person",
+            "name": "kevyworks youtube channel",
+            "url": "https://www.youtube.com/@kevyworks-gaming"
+          }
         ],
         "isPartOf": {
           "@id": "https://kevyworks.com/#website"
