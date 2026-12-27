@@ -37,13 +37,13 @@ export default function Footer() {
             <a aria-label="GitHub" className="p-3 btn-ghost" href="https://github.com/kevyworks" target="_blank" rel="noreferrer"><Github size={17} /></a>
             <a aria-label="Store" className="p-3 btn-ghost" href="https://www.teepublic.com/user/kevyworks" target="_blank" rel="noreferrer"><ShoppingBag size={17} /></a>
             <a aria-label="Store" className="p-3 btn-ghost" href="https://linktr.ee/kevyworks" target="_blank" rel="noreferrer"><LinktreeIcon height={17} width={17} /></a>
-            <a className="btn-primary" href="#website" target="_self" rel="noreferrer">Kevyworks <ArrowUpRight size={15} /></a>
+            <a className="btn-primary text-nowrap hidden md:flex" href="#website" target="_self" rel="noreferrer">Kevyworks <ArrowUpRight size={15} /></a>
           </div>
         </div>
       </div>
-      <div className="flex flex-col justify-between gap-3 text-xs pt-7 text-zinc-600 sm:flex-row">
+      <div className="flex flex-col justify-between gap-3 text-sm pt-7 text-zinc-600 sm:flex-row">
         <span>© {new Date().getFullYear()} Kevinralph Tenorio / Kevyworks</span>
-        <span>Built with React + Tailwind CSS</span>
+        <span>Built with TypeScript + Tailwind CSS</span>
       </div>
     </footer>
   );
