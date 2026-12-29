@@ -112,7 +112,7 @@ export const ContactMe = () => {
           <label htmlFor="submit" className="min-w-28 hidden md:block">&nbsp;</label>
           <button
             type="submit"
-            disabled={!sending}
+            disabled={sending}
             className="px-5 py-2 mt-5 flex gap-x-2 items-center text-sm font-bold text-black bg-white rounded-xl transition w-fit disabled:bg-white/[0.4]"
           >
             {sending ? 'Sending...' : 'Submit'}<Send size={16} />
@@ -130,9 +130,7 @@ export const ContactMe = () => {
         size="invisible"
         badge="bottomright"
         theme="dark"
-        isolated="true"
         class="h-0"
-        onExpired={() => { setStatus('ReCAPTCHA expired!'); }}
       />
     </div>
   );
