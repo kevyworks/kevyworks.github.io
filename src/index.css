@@ -52,3 +52,25 @@ body {
   .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:-translate-y-0.5 hover:bg-zinc-100; }
   .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[.03] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/[.07]; }
 }
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]) {
+  @apply placeholder:text-white/[0.2] [&:-webkit-autofill]:shadow-[inset_0_0_0px_1000px_#393E4C] [&:-webkit-autofill]:[-webkit-text-fill-color:#fff] focus:outline-none;
+}
+
+textarea {
+  @apply placeholder:text-white/[0.2];
+}
+
+textarea:not(:placeholder-shown) {
+  @apply bg-[#393E4C];
+}
+
+.grecaptcha-badge { visibility: hidden; }
+
+.g-recaptcha iframe {
+  margin:-1px 0px 0px -2px;
+}
+
+.g-recaptcha {
+    /* @apply overflow-hidden w-full scale-[0.88] origin-top-left md:w-[298px] md:h-[74px] rounded-xl border border-white/10 bg-white/[.04]; */
+}
