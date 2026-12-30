@@ -72,5 +72,5 @@ textarea:not(:placeholder-shown) {
 }
 
 .g-recaptcha {
-    /* @apply overflow-hidden w-full scale-[0.88] origin-top-left md:w-[298px] md:h-[74px] rounded-xl border border-white/10 bg-white/[.04]; */
+    @apply overflow-hidden w-full scale-[0.88] origin-top-left md:w-[298px] md:h-[74px] rounded-xl border border-white/10 bg-white/[.04];
 }
