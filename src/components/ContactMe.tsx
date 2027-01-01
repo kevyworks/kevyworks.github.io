@@ -9,7 +9,7 @@ export const ContactMe = ({ formID = 'contact-form' }: { formID?: string }) => {
   const form = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<string | null>('');
   const [sending, setSending] = useState<boolean>(false);
-  const [recaptchaToken, setRecaptchaToken] = useState<any>(null);
+  const [recaptchaToken, setRecaptchaToken] = useState<string>();
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const onCaptchaError = (statusMsg: string | null) => {
