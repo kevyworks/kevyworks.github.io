@@ -88,5 +88,5 @@ iframe[src*="recaptcha"] {
   position: fixed;
 }
 
-div:has(iframe[title*=recaptcha]) {
-}
+/* div:has(iframe[title*=recaptcha]) {
+} */
