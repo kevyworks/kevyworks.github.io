@@ -11,10 +11,14 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  min-width: 320px;
   background: #09090b;
   color: #f4f4f5;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  @apply h-full w-full block;
 }
 
 ::selection {
@@ -65,12 +69,24 @@ textarea:not(:placeholder-shown) {
   @apply bg-[#393E4C];
 }
 
-.grecaptcha-badge { visibility: hidden; }
-
-.g-recaptcha iframe {
-  margin:-1px 0px 0px -2px;
+iframe[src*="google.com/recaptcha"],
+iframe[src*="recaptcha"] {
+  clip-rule: unset;
+  max-width: none;
 }
 
 .g-recaptcha {
-    @apply overflow-hidden w-full scale-[0.88] origin-top-left md:w-[298px] md:h-[74px] rounded-xl border border-white/10 bg-white/[.04];
+    @apply overflow-hidden w-full;
+}
+
+.grecaptcha-badge {
+  display: none !important;
+}
+
+.grecaptcha-badge,
+.grecaptcha-badge iframe {
+  position: fixed;
+}
+
+div:has(iframe[title*=recaptcha]) {
 }

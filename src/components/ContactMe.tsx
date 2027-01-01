@@ -1,55 +1,62 @@
-import { SetStateAction, useRef, useState, type FormEvent } from 'react';
+import { ComponentProps, FormEvent, HTMLAttributes, SetStateAction, useEffect, useRef, useState, type SubmitEvent } from 'react';
 import { Send } from 'lucide-react';
 import emailjs from '@emailjs/browser';
-import ReCAPTCHA from 'react-google-recaptcha';
 import { getCurrentDateTime } from '../util/datetime';
 import { delayWithCallback } from '../util/asyncs';
+import ReCAPTCHA from 'react-google-recaptcha';
 
-export const ContactMe = () => {
+export const ContactMe = ({ formID = 'contact-form' }: { formID?: string }) => {
   const form = useRef<HTMLFormElement>(null);
-  const [captchaKey] = useState('6LdFL1QuAAAAAJHg6b1OE4AFBDdFe6-Grjc_JmTV');
-  const recaptchaRef = useRef<any>(null);
-  const [status, setStatus] = useState<string>('');
+  const [status, setStatus] = useState<string | null>('');
   const [sending, setSending] = useState<boolean>(false);
+  const [recaptchaToken, setRecaptchaToken] = useState<any>(null);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
-  const sendEmail = async (e: FormEvent<HTMLFormElement>) => {
+  const onCaptchaError = (statusMsg: string | null) => {
+    setSending(false);
+    recaptchaRef.current?.reset();
+    setStatus(statusMsg);
+    delayWithCallback(10000, () => setStatus(''));
+  }
+
+  const handleSubmitForm = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formElement = form.current;
-    if (!formElement) return;
+    recaptchaRef.current?.execute();
+  }
 
-    // Check all fields
-    const requiredFields = formElement.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]');
-    const hasBlankField = Array.from(requiredFields).some((field) => !field.value.trim());
-    if (hasBlankField) {
-      setStatus('Please fill in all fields.');
-      return;
-    }
-
-    setSending(true);
-    setStatus('Verifying...');
+  const sendEmail = async (token: string | null) => {
+    if (!form.current) return;
 
     try {
-      const token = await recaptchaRef.current?.executeAsync();
+      setSending(true);
+
+      // Check all fields
+      const requiredFields = form.current.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]');
+      const hasBlankField = Array.from(requiredFields).some((field) => !field.value.trim());
+      if (hasBlankField) throw new Error('Please fill in all fields.');
 
       if (!token) {
-        setStatus('CAPTCHA verification failed. Please try again.');
-        setSending(false);
-        return;
+        throw new Error('ReCAPTCHA verification failed.');
+      } else {
+        setRecaptchaToken(token);
       }
-
-      form.current.time.value = getCurrentDateTime();
 
       const captchaInput = form.current.querySelector('[name="g-recaptcha-response"]') as HTMLInputElement;
       if (captchaInput) captchaInput.value = token;
 
+      form.current.time.value = getCurrentDateTime();
+
       await emailjs.sendForm('service_0mezo7q', 'template_i20st1r', form.current, { publicKey: 'XBx_j48DYcniVxlwk' });
-      setStatus('Thank You! I`ll get back to you as soon as I can.');
       form.current.reset();
-      
       recaptchaRef.current?.reset();
+
+      setStatus('Thank You! I will get back to you as soon as I can.');
     } catch (error) {
-      setStatus('Failed to send the message. Please try again.');
-      //console.error('FAILED...', error);
+      if (error instanceof Error) {
+        setStatus(error.message);
+      } else {
+        setStatus('Failed to send the message. Please try again.');
+      }
     } finally {
       setSending(false);
       delayWithCallback(10000, () => setStatus(''));
@@ -57,19 +64,20 @@ export const ContactMe = () => {
   };
 
   return (
-    <div className='md:flex-1 w-full'>
+    <>
       <form
+        id={formID}
         ref={form}
         action="/"
         method="POST"
-        className="grid grid-cols-1 w-full gap-y-2.5"
-        onSubmit={sendEmail}
+        className="flex flex-col flex-nowrap w-full gap-y-2.5"
+        onSubmit={handleSubmitForm}
       >
         <input type="hidden" name="time" />
-        <input type="hidden" name="g-recaptcha-response" />
+        <input type="hidden" name="g-recaptcha-response" value={recaptchaToken} />
 
         <div className='flex items-center w-full'>
-          <label htmlFor="user_name" className="min-w-28 text-sm hidden md:block">Name</label>
+          <label htmlFor="user_name" className="min-w-28 text-xs uppercase hidden md:block">Name</label>
           <input
             id="user_name"
             type="text"
@@ -81,7 +89,7 @@ export const ContactMe = () => {
         </div>
 
         <div className='flex items-center'>
-          <label htmlFor="user_email" className="min-w-28 text-sm hidden md:block">Email</label>
+          <label htmlFor="user_email" className="min-w-28 text-xs uppercase hidden md:block">Email</label>
           <input
             id="user_email"
             type="email"
@@ -93,7 +101,7 @@ export const ContactMe = () => {
         </div>
 
         <div className='flex items-start'>
-          <label htmlFor="message" className="min-w-28 text-sm hidden md:block">Message</label>
+          <label htmlFor="message" className="min-w-28 text-xs uppercase hidden md:block mt-2">Message</label>
           <textarea
             id="message"
             name="message"
@@ -119,19 +127,21 @@ export const ContactMe = () => {
           </button>
         </div>
 
-        {status && <p role="status" className={`py-5 md:ml-28 select-none ${ status.match(/thank you|verifying/i) !== null ? 'text-white' : 'text-red-400' }`}>
+        {status && <p role="status" className={`py-5 md:ml-28 text-sm select-none ${status.match(/thank you|verifying/i) !== null ? 'text-white' : 'text-red-400'}`}>
           {status}
         </p>}
       </form>
-
       <ReCAPTCHA
         ref={recaptchaRef}
-        sitekey={captchaKey}
+        sitekey="6LdFL1QuAAAAAJHg6b1OE4AFBDdFe6-Grjc_JmTV"
+        className='g-recaptcha relative'
+        theme='dark'
         size="invisible"
         badge="bottomright"
-        theme="dark"
-        class="h-0"
+        onChange={sendEmail}
+        onExpired={() => onCaptchaError('ReCAPTCHA expired. Please try again.')}
+        onErrored={() => onCaptchaError('ReCAPTCHA error. Please try again.')}
       />
-    </div>
+    </>
   );
 };

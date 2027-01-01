@@ -1,5 +1,6 @@
 import portfolio from "./portfolio.json";
 
+export const email = portfolio.email;
 export const skills = portfolio.skills;
 export const products = portfolio.products;
 export const projects = portfolio.projects;

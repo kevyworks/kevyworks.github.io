@@ -1,16 +1,10 @@
-import { StrictMode } from "react";
+import { RefObject, StrictMode, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
 
-const container = document.getElementById("root");
-
-if (!container) {
-  throw new Error('Missing element with id="root"');
-}
-
-createRoot(container).render(
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+      <App />
   </StrictMode>
 );

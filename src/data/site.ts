@@ -1,4 +1,5 @@
 export const site = {
-  Author: "Kevyworks",
+  Author: "Kevinralph Tenorio",
+  AuthorAlt: "Kevyworks",
   Title: "Full-Stack Web Developer",
 }

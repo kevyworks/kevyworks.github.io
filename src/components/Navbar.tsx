@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "../data/site";
+import portfolio from "../data/portfolio.json";
 
 const links = [
   ["Work", "#work"],
@@ -19,14 +20,16 @@ export default function Navbar() {
         <nav className="flex items-center justify-between px-4 py-3 shadow-2xl glass rounded-2xl shadow-black/20">
           <a href="https://kevyworks.com" className="flex items-center gap-3" onClick={() => setOpen(false)}>
 	          <img alt="kevyworks logo" src="assets/logo.png" className="grid object-contain w-8 h-8 p-1 bg-white rounded-full place-items-center" />
-            <span className="hidden text-sm font-semibold sg sm:block">{site.Author}</span>
+            <span className="text-sm font-semibold sg">
+              <span className="hidden sm:block">{site.Author}</span><span className="block sm:hidden">{site.AuthorAlt}</span>
+            </span>
           </a>
 
           <div className="items-center hidden gap-7 md:flex md:scrollbar-none">
             {links.map(([label, href]) => (
               <a key={href} href={href} className="text-sm transition text-zinc-400 hover:text-white">{label}</a>
             ))}
-            <a href="mailto:kevyworks@gmail.com" className="btn-ghost py-2.5">
+            <a href="#contact-form" className="btn-ghost py-2.5" onClick={() => setOpen(false)}>
               Let’s talk <ArrowUpRight size={15} />
             </a>
           </div>
@@ -48,7 +51,7 @@ export default function Navbar() {
                 {label}
               </a>
             ))}
-            <a href="mailto:kevyworks@gmail.com" className="w-full mt-2 btn-primary">Let’s talk</a>
+            <a href="#contact-form" className="w-full mt-2 btn-primary" onClick={() => setOpen(false)}>Let’s talk</a>
           </div>
         )}
       </div>

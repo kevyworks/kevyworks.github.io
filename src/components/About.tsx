@@ -1,5 +1,5 @@
 import { Check, Mail, MapPin, Award } from "lucide-react";
-import { awards, skills } from "../data/content";
+import { awards, skills, email } from "../data/content";
 import SectionHeading from "./SectionHeading";
 
 export default function About() {
@@ -13,8 +13,8 @@ export default function About() {
             text="I`m Kevinralph Tenorio, and I enjoy bridging design and engineering—turning visual ideas into maintainable interfaces, connecting them to practical systems, and ensuring everything works reliably in production." 
           />
           <div className="mt-8 space-y-3 text-sm text-zinc-400">
-            <p className="flex gap-3"><MapPin size={17} className="text-indigo-300" /> Philippines · Remote / Contract</p>
-            <p className="flex gap-3"><Mail size={17} className="text-indigo-300" /> kevyworks@gmail.com</p>
+            <p className="flex gap-3"><MapPin size={17} className="text-indigo-300" />Philippines · Remote / Contract</p>
+            <p className="flex gap-3"><Mail size={17} className="text-indigo-300" />{email}</p>
           </div>
         </div>
 

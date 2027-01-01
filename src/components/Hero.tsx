@@ -22,7 +22,7 @@ export default function Hero() {
 
           <div className="flex flex-col gap-3 md:flex-row md:flex-wrap mt-9">
             <a href="#work" className="btn-primary">Explore my work <ArrowDown size={16} /></a>
-            <a href="mailto:kevyworks@gmail.com" className="btn-ghost">Start a project <ArrowUpRight size={16} /></a>
+            <a href={`mailto:${portfolio.email}`} className="btn-ghost">Start a project <ArrowUpRight size={16} /></a>
             <a href={portfolio.introVideo} target="_blank" rel="noreferrer" className="btn-ghost">Loom video <ArrowUpRight size={16} /></a>
           </div>
 

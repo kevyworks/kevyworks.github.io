@@ -15,7 +15,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kevyworks" />
   <meta property="og:title" content="Full-Stack Developer Portfolio | React & PHP | Kevyworks" />
-  <meta property="og:description" content="I build digital products that feel simple, fast and intentional. Let’s turn the next idea into something real." />
+  <meta property="og:description"
+    content="I build digital products that feel simple, fast and intentional. Let’s turn the next idea into something real." />
   <meta property="og:url" content="https://kevyworks.com/" />
   <meta property="og:image" content="https://kevyworks.com/og/default.png" />
   <meta property="og:image:width" content="1200" />
@@ -36,19 +37,31 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": "https://kevyworks.com/#website",
-    "url": "https://kevyworks.com/",
-    "image": "https://kevyworks.com/og/default.png",
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://kevyworks.com/#about",
+        "@id": "https://kevyworks.com/#person",
         "name": "Kevinralph Tenorio",
-        "jobTitle": "Full-Stack Developer",
-        "description": "10+ years of building production web applications — from Figma concepts and responsive interfaces to APIs, cloud infrastructure, deployment and ongoing maintenance.",
+        "alternateName": "Kevyworks",
         "url": "https://kevyworks.com/",
-        "image": "https://media.licdn.com/dms/image/v2/D5603AQHuxwm2B3ciJQ/profile-displayphoto-scale_200_200/B56aFiF9DgHcAc-/0/1792647091374?e=1799884800&v=beta&t=JRK8krx-1aR2WaiJOWRQCtLCwQSiyqP3zT80gNrB9v4",
+        "email": "me@kevyworks.com",
+        "jobTitle": "Software Engineer",
+        "description": "Full-Stack Developer specializing in efficient, secure, and scalable web applications, API integrations, database development, and server maintenance.",
+        "knowsAbout": [
+          "Software Development",
+          "Full-Stack Web Development",
+          "PHP",
+          "Laravel",
+          "JavaScript",
+          "C#",
+          "MySQL",
+          "API Integration",
+          "Database Design",
+          "AWS",
+          "Linux Server Administration",
+          "DevOps",
+          "UI/UX Design"
+        ],
         "sameAs": [
           "https://github.com/kevyworks",
           "https://www.linkedin.com/in/kevyworks",
@@ -60,66 +73,27 @@
         ]
       },
       {
-        "@type": "CreativeWork",
-        "@id": "https://kevyworks.com/#work",
-        "name": "Selected work",
-        "url": "https://kevyworks.com/#work",
-        "description": "A selection of projects that reflect how I approach interfaces, business logic, integrations and real-world delivery.",
-        "keywords": [
-          "Products",
-          "Platforms",
-          "Systems"
-        ],
-        "isPartOf": {
-          "@id": "https://kevyworks.com/#website"
+        "@type": "WebSite",
+        "@id": "https://kevyworks.com/#website",
+        "url": "https://kevyworks.com/",
+        "name": "Kevyworks",
+        "alternateName": "Kevinralph Tenorio Portfolio",
+        "description": "Personal portfolio and professional website of Kevinralph Tenorio, Software Engineer and Full-Stack Developer.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://kevyworks.com/#person"
         }
       },
       {
-        "@type": "CreativeWork",
-        "@id": "https://kevyworks.com/#products",
-        "name": "Products & Services",
-        "url": "https://kevyworks.com/#products",
-        "description": "A dedicated product shelf for templates, UI experiments and reusable digital products — separate from client work.",
-        "keywords": [
-          "Products",
-          "Web Templates",
-          "T-Shirt Designs",
-          "Customized Templates"
-        ],
-        "isPartOf": {
-          "@id": "https://kevyworks.com/#website"
-        }
-      },
-      {
-        "@type": "CreativeWork",
+        "@type": "ProfilePage",
         "@id": "https://kevyworks.com/#experience",
-        "name": "Experience",
         "url": "https://kevyworks.com/#experience",
-        "description": "From early desktop and municipal systems to modern React frontends, Laravel APIs and cloud-hosted products."
-      },
-      {
-        "@type": "NewsArticle",
-        "name": "Feeds",
-        "headline": "Latest YouTube videos, Laravel news, and more.",
-        "url": "https://kevyworks.com/#feeds",
-        "keywords": [
-          "Laravel",
-          "YouTube Gaming Channel"
-        ],
-        "author": [
-          {
-            "@type": "Organization",
-            "name": "Laravel News",
-            "url": "https://laravel-news.com/category/news"
-          },
-          {
-            "@type": "Person",
-            "name": "kevyworks youtube channel",
-            "url": "https://www.youtube.com/@kevyworks-gaming"
-          }
-        ],
+        "name": "Kevinralph Tenorio - Software Engineer",
         "isPartOf": {
           "@id": "https://kevyworks.com/#website"
+        },
+        "mainEntity": {
+          "@id": "https://kevyworks.com/#person"
         }
       }
     ]
