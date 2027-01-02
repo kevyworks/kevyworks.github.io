@@ -26,6 +26,11 @@ body {
   color: white;
 }
 
+::highlight(search-results) {
+  background-color: yellow;
+  color: black;
+}
+
 .grid-bg {
   background-image:
     linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),

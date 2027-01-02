@@ -6,17 +6,12 @@ import Experience from "./components/Experience";
 import About from "./components/About";
 import Footer from "./components/Footer";
 import Feeds from "./components/Feeds";
-// import Seo, { homeLd } from "./components/Seo";
+import { BrowserRouter } from "react-router-dom";
+import SearchInPage from "./components/SearchInPage";
 
 export default function App() {
   return (
-    <>
-      {/* <Seo 
-        title="Kevinralph Tenorio — Full-Stack Web Developer"
-        description="Kevinralph Tenorio — Full-Stack Web Developer. React, Laravel, APIs, cloud, WordPress and product-focused web development."
-        path="/"
-        jsonLd={homeLd}
-      /> */}
+    <BrowserRouter>
       <Navbar />
       <main>
         <Hero />
@@ -27,6 +22,7 @@ export default function App() {
         <About />
       </main>
       <Footer />
-    </>
+      <SearchInPage />
+    </BrowserRouter>
   );
 }

@@ -7,13 +7,14 @@ export default function Hero() {
       <div className="grid-bg absolute inset-x-0 top-0 h-[720px]" />
       <div className="absolute -translate-x-1/2 rounded-full left-1/2 top-32 h-72 w-72 bg-indigo-500/10 blur-3xl" />
 
-      <div className="container-x relative grid items-center gap-14 pb-24 lg:grid-cols-[1.15fr_.85fr] lg:pb-32">
+      <div className="container-x relative grid items-start gap-14 pb-24 lg:grid-cols-[1.15fr_.85fr] lg:pb-32">
         <div>
           <div className="flex items-center gap-2 mb-6 eyebrow">
             <Sparkles size={14} /> Full-Stack Web Developer
           </div>
           <h1 className="sg max-w-5xl text-5xl font-medium leading-[.98] tracking-[-.045em] sm:text-7xl lg:text-[5.6rem] ">
-            I build digital products that feel <span className="font-bold text-zinc-500">simple, fast</span> and intentional.
+            {/* I build digital products that feel <span className="font-bold text-zinc-500">simple, fast</span> and intentional. */}
+            Full-Stack Web Developer | <span className="font-bold text-zinc-500">React, TypeScript, PHP & Laravel</span> Specialist
           </h1>
           <p className="max-w-2xl text-base leading-7 mt-7 text-zinc-400 sm:text-lg">
             10+ years of building production web applications — from Figma concepts and responsive interfaces to APIs,

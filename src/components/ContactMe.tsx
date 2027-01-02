@@ -46,7 +46,7 @@ export const ContactMe = ({ formID = 'contact-form' }: { formID?: string }) => {
 
       form.current.time.value = getCurrentDateTime();
 
-      await emailjs.sendForm('service_0mezo7q', 'template_i20st1r', form.current, { publicKey: 'XBx_j48DYcniVxlwk' });
+      await emailjs.sendForm('service_7ix7j4r', 'template_i20st1r', form.current, { publicKey: 'XBx_j48DYcniVxlwk' });
       form.current.reset();
       recaptchaRef.current?.reset();
 
